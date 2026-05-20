@@ -24,12 +24,13 @@
 ### 前置条件
 本脚本依赖 Obsidian 社区核心插件 **Templater**。请确保你已安装并启用了它。
 
-### 第一步：创建模板文件
+### 创建模板文件
 1. 在你的 Obsidian 库中，找到或新建你的模板文件夹（例如 `Templates/`）。
 2. 新建一个笔记，命名为 `Work Log Template`。
 3. 将以下代码完整复制到该笔记中：
 
 ```javascript
+
 <%*
 // 1. 获取标题日期
 let title = tp.file.title;
@@ -61,9 +62,11 @@ if (mBase.date() > 29) next29.add(1, 'month');
 let daysTo29 = next29.diff(mBase, 'days');
 
 // --- 输出属性区 ---
+// 注意：对于包含特殊符号的键名，使用引号包裹以确保 YAML 有效
 %>日期: "<% dateStr %>"
 weekday: <% weekday %>
 "工作第": " <% workWeek %> 周"
 "到20th还有": " <% daysTo20 %> 天"
 "距离里程碑": " <% daysTo29 %> 天"
 "实习第": 天
+---
